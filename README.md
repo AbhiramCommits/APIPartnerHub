@@ -226,7 +226,7 @@ partial-success path. Command: scenario D of `make bench`.
 | API key | 30 | 4.16 | 3.99 | 5.88 | 0 |
 | OAuth bearer | 30 | 5.34 | 4.59 | 9.76 | 0 |
 
-API-key auth is **1.18 ms faster on mean** in this build: successful API-key verification is
+API-key auth is **1.18 ms faster on mean** on my M3 MacBook Air: successful API-key verification is
 cached in-process for 30 s (the revocation flag is still read from Postgres on every request),
 while OAuth verifies a JWT signature and performs a Redis `jti` lookup. Command: scenario E of
 `make bench`.
@@ -264,7 +264,7 @@ session. Re-run the commands to reproduce them on another machine; latency and R
 
 ## Limitations and next steps
 
-Honest constraints of this build:
+What the project does not do yet:
 
 - **No webhooks/event stream.** Partners poll lists/reports; a signed webhook delivery system
   with replay protection is the next integration feature.
